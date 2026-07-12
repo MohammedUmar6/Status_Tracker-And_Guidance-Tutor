@@ -1,1 +1,812 @@
-<P>lets start the project..</P>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>📊 DSA + Data Analytics Tracker</title>
+    <style>
+        /* ---------- 🌱 Eco-friendly dark/light theme ---------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f5f3ee;
+            color: #1e2b2c;
+            padding: 1.5rem;
+            transition: background 0.3s, color 0.3s;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        body.dark {
+            background: #1e2b2c;
+            color: #e8e3da;
+        }
+        .card {
+            background: #fffcf7;
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            border: 1px solid #e6dfd6;
+            transition: background 0.3s, border 0.3s;
+        }
+        body.dark .card {
+            background: #2a3a3b;
+            border-color: #3e5455;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.8rem;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+        h1 { font-size: 2.2rem; margin-bottom: 0.2rem; }
+        h2 { font-size: 1.5rem; margin-bottom: 1rem; border-bottom: 2px solid #dcd3c9; padding-bottom: 0.4rem; }
+        body.dark h2 { border-bottom-color: #4b6264; }
+        .stat {
+            background: #f0ebe4;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            text-align: center;
+            border: 1px solid #e0d7cd;
+        }
+        body.dark .stat {
+            background: #1f3132;
+            border-color: #3b5153;
+        }
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.7;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            text-align: left;
+            padding: 0.6rem 0.4rem;
+            border-bottom: 2px solid #dcd3c9;
+            font-weight: 500;
+        }
+        body.dark th { border-bottom-color: #4b6264; }
+        td {
+            padding: 0.5rem 0.4rem;
+            border-bottom: 1px solid #e6dfd6;
+            vertical-align: middle;
+        }
+        body.dark td { border-bottom-color: #3b5153; }
+        input, select, textarea {
+            background: #fcf9f5;
+            border: 1px solid #d6cdc2;
+            border-radius: 10px;
+            padding: 0.5rem 0.8rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            width: 100%;
+            transition: 0.2s;
+            color: #1e2b2c;
+        }
+        body.dark input, body.dark select, body.dark textarea {
+            background: #1f3132;
+            border-color: #4b6264;
+            color: #e8e3da;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6f8f8c;
+            box-shadow: 0 0 0 3px rgba(111, 143, 140, 0.2);
+        }
+        .btn {
+            background: #dcd3c9;
+            border: none;
+            border-radius: 30px;
+            padding: 0.5rem 1.4rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e2b2c;
+        }
+        .btn-primary {
+            background: #2d4a47;
+            color: white;
+        }
+        body.dark .btn-primary {
+            background: #4b6b67;
+            color: #f5f3ee;
+        }
+        .btn-primary:hover {
+            background: #1e3735;
+        }
+        .btn-sm {
+            padding: 0.25rem 1rem;
+            font-size: 0.8rem;
+        }
+        .badge {
+            background: #e0d7cd;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+        body.dark .badge { background: #3b5153; }
+        .badge-today {
+            background: #2d4a47;
+            color: white;
+        }
+        body.dark .badge-today { background: #5f8581; }
+        .text-muted { opacity: 0.6; font-size: 0.85rem; }
+        .mt-2 { margin-top: 1.2rem; }
+        .mb-1 { margin-bottom: 0.8rem; }
+        .w-100 { width: 100%; }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #b15e5e;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        body.dark .delete-btn { color: #d48a8a; }
+        .inline-flex { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+        .table-wrap { overflow-x: auto; }
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .plan-highlight {
+            background: #f0f0e8;
+            border-left: 4px solid #2d4a47;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin: 0.3rem 0;
+        }
+        body.dark .plan-highlight {
+            background: #1f3132;
+            border-left-color: #5f8581;
+        }
+        .progress-ring {
+            width: 100%;
+            height: 6px;
+            background: #e6dfd6;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0.3rem 0;
+        }
+        .progress-ring .fill {
+            height: 100%;
+            background: #2d4a47;
+            border-radius: 10px;
+            transition: width 0.4s;
+        }
+        body.dark .progress-ring .fill { background: #5f8581; }
+        .today-plan {
+            background: #e8f0ed;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid #c5d6d0;
+        }
+        body.dark .today-plan {
+            background: #1f3132;
+            border-color: #3b6264;
+        }
+        @media (max-width: 800px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            body { padding: 1rem; }
+            .card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HEADER -->
+<div class="flex-between">
+    <div>
+        <h1>🌱 DSA + Data Analytics Tracker</h1>
+        <p class="text-muted">7‑week career accelerator · data stays in your browser (localStorage)</p>
+    </div>
+    <div class="inline-flex">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <button class="btn btn-primary btn-sm" id="exportCSV">⬇ Export CSV</button>
+        <button class="btn btn-sm" id="resetData" style="background:#d4baba;">↺ Reset</button>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DASHBOARD STATS -->
+<div class="grid-3">
+    <div class="stat"><div class="stat-number" id="totalHours">0</div><div class="stat-label">Total Hours</div></div>
+    <div class="stat"><div class="stat-number" id="dsaSolved">0</div><div class="stat-label">DSA Problems</div></div>
+    <div class="stat"><div class="stat-number" id="daSolved">0</div><div class="stat-label">SQL/DA Items</div></div>
+    <div class="stat"><div class="stat-number" id="githubCommits">0</div><div class="stat-label">GitHub Commits</div></div>
+    <div class="stat"><div class="stat-number" id="linkedinPosts">0</div><div class="stat-label">LinkedIn Posts</div></div>
+    <div class="stat"><div class="stat-number" id="projectsDone">0/0</div><div class="stat-label">Projects Done</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TODAY'S PLAN (7-week reminder) -->
+<div class="card">
+    <h2>📅 Today's Plan <span class="text-muted">(7‑week schedule)</span></h2>
+    <div id="todayPlanContainer" class="today-plan">
+        <div class="inline-flex" style="justify-content:space-between;">
+            <span><strong id="planDayLabel">Loading...</strong></span>
+            <span class="badge" id="planWeekLabel">Week 1</span>
+        </div>
+        <div id="planContent" style="margin-top:0.5rem;">
+            <div class="plan-highlight"><strong>DSA:</strong> <span id="planDSA">Loading...</span></div>
+            <div class="plan-highlight"><strong>Data Analytics:</strong> <span id="planDA">Loading...</span></div>
+        </div>
+        <div class="text-muted" style="font-size:0.8rem; margin-top:0.4rem;">
+            💡 This is your scheduled plan. Compare with what you actually logged below.
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DAILY LOG (main entry) -->
+<div class="card">
+    <h2>📝 Daily Log <span class="text-muted">(what you actually did)</span></h2>
+    <div class="grid-2">
+        <div>
+            <label>Date</label>
+            <input type="date" id="logDate" />
+        </div>
+        <div>
+            <label>Track</label>
+            <select id="logTrack"><option>DSA</option><option>Data Analytics</option></select>
+        </div>
+        <div>
+            <label>Topic / Problem</label>
+            <input type="text" id="logTopic" placeholder="e.g. Two Sum" />
+        </div>
+        <div>
+            <label>Hours</label>
+            <input type="number" id="logHours" step="0.25" value="1.5" />
+        </div>
+        <div>
+            <label>Problems/Items Solved</label>
+            <input type="number" id="logProblems" value="2" />
+        </div>
+        <div>
+            <label>Status</label>
+            <select id="logStatus"><option>Done</option><option>In Progress</option><option>Stuck</option></select>
+        </div>
+        <div style="grid-column: span 2;">
+            <label>Notes</label>
+            <input type="text" id="logNotes" placeholder="brief notes" />
+        </div>
+    </div>
+    <button class="btn btn-primary mt-2" id="addLogEntry">➕ Add Entry</button>
+    <div class="mt-2 table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Track</th><th>Topic</th><th>Hours</th><th>Solved</th><th>Status</th><th>Notes</th><th></th></tr></thead>
+            <tbody id="logTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ACTIVITY + PROJECTS (side by side) -->
+<div class="grid-2">
+    <!-- Activity -->
+    <div class="card">
+        <h2>📌 Activity (GitHub / LinkedIn)</h2>
+        <div class="inline-flex">
+            <input type="date" id="actDate" style="width:auto;" />
+            <select id="actType"><option>GitHub</option><option>LinkedIn</option></select>
+            <input type="number" id="actCount" placeholder="count" value="1" style="width:80px;" />
+            <input type="text" id="actLink" placeholder="link (optional)" style="flex:1; min-width:120px;" />
+            <button class="btn btn-primary btn-sm" id="addActivity">Add</button>
+        </div>
+        <div class="table-wrap mt-2">
+            <table>
+                <thead><tr><th>Date</th><th>Type</th><th>Count</th><th>Link</th><th></th></tr></thead>
+                <tbody id="activityTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card">
+        <h2>📁 Projects</h2>
+        <div class="inline-flex">
+            <input type="text" id="projName" placeholder="Project name" style="flex:2; min-width:120px;" />
+            <select id="projStatus"><option>Not Started</option><option>In Progress</option><option>Done</option></select>
+            <input type="text" id="projLink" placeholder="URL" style="flex:1; min-width:100px;" />
+            <button class="btn btn-primary btn-sm" id="addProject">Add</button>
+        </div>
+        <div class="table-wrap mt-2">
+            <table>
+                <thead><tr><th>Project</th><th>Status</th><th>Link</th><th></th></tr></thead>
+                <tbody id="projectTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- WEEKLY OVERVIEW (auto-calc based on logs) -->
+<div class="card">
+    <h2>📊 Weekly Summary <span class="text-muted">(based on your logs)</span></h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Week</th><th>Start</th><th>End</th><th>Hours</th><th>DSA</th><th>DA</th><th>GitHub</th><th>LinkedIn</th></tr></thead>
+            <tbody id="weeklyTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<div class="text-muted" style="text-align:center; padding:1rem 0 0.5rem;">
+    🌍 Eco‑friendly · all data stored locally in your browser (localStorage) · 
+    <span id="lastSaved">saved automatically</span>
+</div>
+
+<!-- ============================================================ -->
+<script>
+    (function() {
+        "use strict";
+
+        // ---------- 7-Week Plan Data (from your Excel) ----------
+        const PLAN = {
+            week1: {
+                label: "Step 1: Basics + SQL Foundations",
+                days: {
+                    Monday: { dsa: "Time complexity + basic patterns/loops. Solve: pattern printing, if-else", da: "SELECT, WHERE, ORDER BY, LIMIT. Practice: 2 basic filtering queries" },
+                    Tuesday: { dsa: "Number theory basics. Solve: Count digits, Reverse a number", da: "JOIN types (INNER/LEFT/RIGHT/FULL). Practice: 2 JOIN problems" },
+                    Wednesday: { dsa: "Number theory continued. Solve: GCD/LCM, Check Armstrong number", da: "Aggregate functions (COUNT/SUM/AVG/MAX/MIN). Practice: 2 problems" },
+                    Thursday: { dsa: "Basic recursion intro. Solve: Print 1 to N without loop, Factorial", da: "GROUP BY + HAVING. Practice: 2 problems" },
+                    Friday: { dsa: "Basic recursion continued. Solve: Reverse array, Check palindrome", da: "Subqueries. Practice: 2 problems" },
+                    Saturday: { dsa: "Hashing basics (intro). Solve: 2 frequency-counting problems", da: "Excel refresh: pivot tables + VLOOKUP/XLOOKUP on Superstore" },
+                    Sunday: { dsa: "Revise all Step 1 + solve 3 mixed basic problems + write notes", da: "Combine SQL + Excel: recreate 3 SQL results as pivot tables" }
+                }
+            },
+            week2: {
+                label: "Step 2: Sorting + Arrays (Easy) + SQL Window Functions",
+                days: {
+                    Monday: { dsa: "Selection sort + Bubble sort — implement both from scratch", da: "Window functions intro: ROW_NUMBER, RANK. Practice: 2 problems" },
+                    Tuesday: { dsa: "Insertion sort + Merge sort concept", da: "Window functions: LEAD/LAG, running totals. Practice: 2 problems" },
+                    Wednesday: { dsa: "Merge sort — full implementation", da: "CTEs (WITH clause). Practice: 2 problems" },
+                    Thursday: { dsa: "Quick sort — full implementation", da: "Excel: VLOOKUP/XLOOKUP + nested IF on Superstore" },
+                    Friday: { dsa: "Arrays (easy): Largest element, Second largest, Check if array is sorted", da: "Excel: advanced pivot tables (date grouping, calculated fields)" },
+                    Saturday: { dsa: "Arrays easy: Remove duplicates, Rotate array", da: "Project 1: Business Question 1 (region/category revenue)" },
+                    Sunday: { dsa: "Arrays easy: Move zeroes, Union of two sorted arrays + revision", da: "Project 1: Business Question 2 (profit vs sales) + summary" }
+                }
+            },
+            week3: {
+                label: "Step 3: Arrays (Medium to Hard) + pandas Setup",
+                days: {
+                    Monday: { dsa: "Two-pointer/prefix sum: Two Sum revisit, Sort Colors (Dutch flag)", da: "Python + Jupyter setup, pandas basics (read_csv, DataFrame exploration)" },
+                    Tuesday: { dsa: "Kadane's Algorithm + Majority Element (>n/2)", da: "pandas: filtering, selecting columns, dropna/fillna" },
+                    Wednesday: { dsa: "Best Time to Buy/Sell Stock, Print subarray with max sum", da: "pandas: groupby + aggregation" },
+                    Thursday: { dsa: "Rearrange array by sign, Next Permutation", da: "Statistics basics: mean/median/mode, std dev via .describe()" },
+                    Friday: { dsa: "Leaders in an array, Longest Consecutive Sequence", da: "Statistics: correlation + distributions on Superstore" },
+                    Saturday: { dsa: "Arrays hard: Set Matrix Zeroes, Rotate Matrix", da: "Recreate Excel Superstore analysis in pandas" },
+                    Sunday: { dsa: "Revise arrays fully + timed mock (3-4 problems)", da: "matplotlib/seaborn: 3 charts from pandas analysis" }
+                }
+            },
+            week4: {
+                label: "Step 4: Binary Search + Power BI",
+                days: {
+                    Monday: { dsa: "Binary search basics: Standard binary search, Lower/Upper bound", da: "Power BI setup + connect Superstore dataset" },
+                    Tuesday: { dsa: "Search in Rotated Sorted Array, Find minimum in rotated array", da: "Power BI: basic visuals — bar, line, pie" },
+                    Wednesday: { dsa: "Binary search on answers: Sqrt(x), Nth root", da: "Power BI: slicers, filters, interactivity" },
+                    Thursday: { dsa: "Koko Eating Bananas, Min days to make M bouquets", da: "Power BI: build dashboard with 3-4 visuals" },
+                    Friday: { dsa: "Binary search on 2D: Search in 2D Matrix, Row with max 1s", da: "Polish dashboard — formatting, titles, colors" },
+                    Saturday: { dsa: "Revise binary search + 3 mixed problems", da: "Write GitHub README for Project 1" },
+                    Sunday: { dsa: "Timed mock on binary search (1 hr) + notes", da: "Upload Project 1 to GitHub — done!" }
+                }
+            },
+            week5: {
+                label: "Step 5: Strings + Start Project 2",
+                days: {
+                    Monday: { dsa: "String basics: Reverse words, Check palindrome", da: "Pick dataset (HR Attrition or Customer Churn) + define business questions" },
+                    Tuesday: { dsa: "Largest string comparison, Print duplicate characters", da: "pandas: handle missing values + duplicates in new dataset" },
+                    Wednesday: { dsa: "String medium: Remove outermost parentheses, Check anagram", da: "Further cleaning — fix data types, standardize categories" },
+                    Thursday: { dsa: "Longest common prefix, Isomorphic strings", da: "EDA: groupby patterns, key segment comparisons" },
+                    Friday: { dsa: "Rotate string check, Valid parenthesis string", da: "Correlation + outlier detection" },
+                    Saturday: { dsa: "Revise strings + 3 mixed problems", da: "Continue EDA + start first visualizations" },
+                    Sunday: { dsa: "Timed mock on strings + notes", da: "Finalize EDA, draft key findings" }
+                }
+            },
+            week6: {
+                label: "Step 6: Linked List + Project 2 Visualization",
+                days: {
+                    Monday: { dsa: "Singly Linked List basics — implement, insert/delete at head/tail", da: "matplotlib/seaborn charts for key findings" },
+                    Tuesday: { dsa: "Reverse a Linked List (iterative + recursive)", da: "More visualizations + written statistical summary" },
+                    Wednesday: { dsa: "Detect cycle (Floyd's), Find middle of LL", da: "Power BI: connect Project 2 dataset" },
+                    Thursday: { dsa: "Doubly Linked List basics — insert/delete in DLL", da: "Power BI: build visuals for Project 2" },
+                    Friday: { dsa: "Merge two sorted linked lists, Remove Nth node from end", da: "Power BI: dashboard interactivity (slicers/filters)" },
+                    Saturday: { dsa: "Revise + 3 mixed problems", da: "Polish dashboard" },
+                    Sunday: { dsa: "Timed mock + notes", da: "Write README + finalize insights summary" }
+                }
+            },
+            week7: {
+                label: "Step 7: Recursion (Deeper) + Bit Manipulation + Finish Project 2",
+                days: {
+                    Monday: { dsa: "Recursion — subsets/subsequences. Solve: Print all subsequences", da: "Upload Project 2 to GitHub with README" },
+                    Tuesday: { dsa: "Recursion — Combination Sum, Subset Sum", da: "Light SQL revision — advanced JOINs/window functions refresh" },
+                    Wednesday: { dsa: "Recursion — Permutations of array/string", da: "Excel formulas revision — anything rusty" },
+                    Thursday: { dsa: "Bit manipulation basics — AND/OR/XOR, check/set/clear ith bit", da: "Statistics revision — hypothesis testing basics (intro)" },
+                    Friday: { dsa: "Bit manipulation — count set bits, power of two, Single Number (XOR trick)", da: "Update resume: add Project 1 + Project 2 bullet points" },
+                    Saturday: { dsa: "Revise recursion + bit manipulation, mixed problems", da: "Review both projects — make sure README/GitHub links are clean" },
+                    Sunday: { dsa: "Timed mock combining recursion + bit manipulation. Full 7-week review", da: "Rest / catch up on anything incomplete" }
+                }
+            }
+        };
+
+        // ---------- data keys ----------
+        const LOG_KEY = 'tracker_logs';
+        const ACT_KEY = 'tracker_activity';
+        const PROJ_KEY = 'tracker_projects';
+
+        // ---------- helpers ----------
+        function getData(key) {
+            try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
+        }
+        function setData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // ---------- default samples ----------
+        function seedDefaults() {
+            if (!localStorage.getItem(LOG_KEY)) {
+                setData(LOG_KEY, [{
+                    date: '2026-07-12',
+                    track: 'DSA',
+                    topic: 'Two Sum — sample',
+                    hours: 1.5,
+                    solved: 2,
+                    status: 'Done',
+                    notes: 'sample entry'
+                }]);
+            }
+            if (!localStorage.getItem(ACT_KEY)) {
+                setData(ACT_KEY, [{
+                    date: '2026-07-12',
+                    type: 'GitHub',
+                    count: 3,
+                    link: 'https://github.com/your/repo/commits',
+                    note: 'sample'
+                }]);
+            }
+            if (!localStorage.getItem(PROJ_KEY)) {
+                setData(PROJ_KEY, [
+                    { name: 'Superstore (Excel + SQL)', status: 'Not Started', link: '' },
+                    { name: 'Kaggle dataset (Python + Power BI)', status: 'Not Started', link: '' }
+                ]);
+            }
+        }
+        seedDefaults();
+
+        // ---------- DOM refs ----------
+        const $ = id => document.getElementById(id);
+        const logBody = $('logTableBody');
+        const actBody = $('activityTableBody');
+        const projBody = $('projectTableBody');
+        const weekBody = $('weeklyTableBody');
+
+        // ---------- Get today's plan from 7-week schedule ----------
+        function getTodaysPlan() {
+            const today = new Date();
+            // Use the date from the logDate input if set, otherwise today
+            const dateInput = $('logDate').value;
+            const targetDate = dateInput ? new Date(dateInput) : today;
+            
+            // Get day of week name
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const dayName = dayNames[targetDate.getDay()];
+            
+            // Calculate week number based on start date (July 12, 2026 is Monday)
+            const startDate = new Date('2026-07-12');
+            const diffDays = Math.floor((targetDate - startDate) / (1000 * 60 * 60 * 24));
+            let weekNum = Math.floor(diffDays / 7) + 1;
+            
+            // Clamp to 1-7
+            if (weekNum < 1) weekNum = 1;
+            if (weekNum > 7) weekNum = 7;
+            
+            const weekKey = 'week' + weekNum;
+            const weekData = PLAN[weekKey];
+            if (!weekData) return { week: weekNum, label: 'Beyond Week 7', dsa: 'Review & practice', da: 'Review & practice' };
+            
+            const dayPlan = weekData.days[dayName] || weekData.days['Monday'];
+            return {
+                week: weekNum,
+                label: weekData.label,
+                dsa: dayPlan ? dayPlan.dsa : 'Rest or review',
+                da: dayPlan ? dayPlan.da : 'Rest or review',
+                day: dayName
+            };
+        }
+
+        // ---------- Render today's plan ----------
+        function renderTodayPlan() {
+            const plan = getTodaysPlan();
+            $('planWeekLabel').textContent = `Week ${plan.week}`;
+            $('planDayLabel').textContent = `${plan.day} · ${plan.label}`;
+            $('planDSA').textContent = plan.dsa;
+            $('planDA').textContent = plan.da;
+        }
+
+        // ---------- render all ----------
+        function renderAll() {
+            renderLogs();
+            renderActivity();
+            renderProjects();
+            renderWeekly();
+            updateDashboard();
+            renderTodayPlan();
+            $('lastSaved').textContent = 'last saved: ' + new Date().toLocaleTimeString();
+        }
+
+        // ---------- render logs ----------
+        function renderLogs() {
+            const logs = getData(LOG_KEY);
+            logBody.innerHTML = logs.map((l, i) => `
+                <tr>
+                    <td>${l.date || ''}</td>
+                    <td><span class="badge">${l.track || ''}</span></td>
+                    <td>${l.topic || ''}</td>
+                    <td>${l.hours || 0}</td>
+                    <td>${l.solved || 0}</td>
+                    <td>${l.status || ''}</td>
+                    <td>${l.notes || ''}</td>
+                    <td><button class="delete-btn" data-index="${i}" data-type="log">✕</button></td>
+                </tr>
+            `).join('');
+            document.querySelectorAll('[data-type="log"]').forEach(btn => {
+                btn.onclick = function() {
+                    const idx = parseInt(this.dataset.index);
+                    const data = getData(LOG_KEY);
+                    data.splice(idx, 1);
+                    setData(LOG_KEY, data);
+                    renderAll();
+                };
+            });
+        }
+
+        // ---------- render activity ----------
+        function renderActivity() {
+            const acts = getData(ACT_KEY);
+            actBody.innerHTML = acts.map((a, i) => `
+                <tr>
+                    <td>${a.date || ''}</td>
+                    <td><span class="badge">${a.type || ''}</span></td>
+                    <td>${a.count || 0}</td>
+                    <td>${a.link ? `<a href="${a.link}" target="_blank" style="color:#4b6b67;">link</a>` : ''}</td>
+                    <td><button class="delete-btn" data-index="${i}" data-type="act">✕</button></td>
+                </tr>
+            `).join('');
+            document.querySelectorAll('[data-type="act"]').forEach(btn => {
+                btn.onclick = function() {
+                    const idx = parseInt(this.dataset.index);
+                    const data = getData(ACT_KEY);
+                    data.splice(idx, 1);
+                    setData(ACT_KEY, data);
+                    renderAll();
+                };
+            });
+        }
+
+        // ---------- render projects ----------
+        function renderProjects() {
+            const projs = getData(PROJ_KEY);
+            projBody.innerHTML = projs.map((p, i) => `
+                <tr>
+                    <td>${p.name || ''}</td>
+                    <td><span class="badge">${p.status || 'Not Started'}</span></td>
+                    <td>${p.link ? `<a href="${p.link}" target="_blank" style="color:#4b6b67;">🔗</a>` : ''}</td>
+                    <td><button class="delete-btn" data-index="${i}" data-type="proj">✕</button></td>
+                </tr>
+            `).join('');
+            document.querySelectorAll('[data-type="proj"]').forEach(btn => {
+                btn.onclick = function() {
+                    const idx = parseInt(this.dataset.index);
+                    const data = getData(PROJ_KEY);
+                    data.splice(idx, 1);
+                    setData(PROJ_KEY, data);
+                    renderAll();
+                };
+            });
+        }
+
+        // ---------- weekly summary ----------
+        function renderWeekly() {
+            const logs = getData(LOG_KEY);
+            const acts = getData(ACT_KEY);
+            const dates = logs.map(l => l.date).filter(Boolean);
+            if (dates.length === 0) { weekBody.innerHTML = '<tr><td colspan="8" class="text-muted">No log entries yet</td></tr>'; return; }
+            dates.sort();
+            const startDate = new Date(dates[0]);
+            const day = startDate.getDay();
+            const diff = (day === 0 ? 6 : day - 1);
+            startDate.setDate(startDate.getDate() - diff);
+            const endDate = new Date(dates[dates.length-1]);
+
+            let html = '';
+            let weekNum = 1;
+            let cursor = new Date(startDate);
+            while (cursor <= endDate) {
+                const weekStart = new Date(cursor);
+                const weekEnd = new Date(cursor);
+                weekEnd.setDate(weekEnd.getDate() + 6);
+                const weekLogs = logs.filter(l => {
+                    if (!l.date) return false;
+                    const d = new Date(l.date);
+                    return d >= weekStart && d <= weekEnd;
+                });
+                const weekActs = acts.filter(a => {
+                    if (!a.date) return false;
+                    const d = new Date(a.date);
+                    return d >= weekStart && d <= weekEnd;
+                });
+                const hours = weekLogs.reduce((s, l) => s + (l.hours || 0), 0);
+                const dsa = weekLogs.filter(l => l.track === 'DSA').reduce((s, l) => s + (l.solved || 0), 0);
+                const da = weekLogs.filter(l => l.track === 'Data Analytics').reduce((s, l) => s + (l.solved || 0), 0);
+                const gh = weekActs.filter(a => a.type === 'GitHub').reduce((s, a) => s + (a.count || 0), 0);
+                const li = weekActs.filter(a => a.type === 'LinkedIn').reduce((s, a) => s + (a.count || 0), 0);
+
+                const s = weekStart.toISOString().slice(0,10);
+                const e = weekEnd.toISOString().slice(0,10);
+                html += `<tr><td>Week ${weekNum}</td><td>${s}</td><td>${e}</td><td>${hours.toFixed(1)}</td><td>${dsa}</td><td>${da}</td><td>${gh}</td><td>${li}</td></tr>`;
+                weekNum++;
+                cursor.setDate(cursor.getDate() + 7);
+                if (weekNum > 20) break;
+            }
+            weekBody.innerHTML = html || '<tr><td colspan="8" class="text-muted">No data</td></tr>';
+        }
+
+        // ---------- dashboard stats ----------
+        function updateDashboard() {
+            const logs = getData(LOG_KEY);
+            const acts = getData(ACT_KEY);
+            const projs = getData(PROJ_KEY);
+
+            const totalHours = logs.reduce((s, l) => s + (l.hours || 0), 0);
+            const dsaSolved = logs.filter(l => l.track === 'DSA').reduce((s, l) => s + (l.solved || 0), 0);
+            const daSolved = logs.filter(l => l.track === 'Data Analytics').reduce((s, l) => s + (l.solved || 0), 0);
+            const ghCommits = acts.filter(a => a.type === 'GitHub').reduce((s, a) => s + (a.count || 0), 0);
+            const liPosts = acts.filter(a => a.type === 'LinkedIn').reduce((s, a) => s + (a.count || 0), 0);
+            const done = projs.filter(p => p.status === 'Done').length;
+            const total = projs.length;
+
+            $('totalHours').textContent = totalHours.toFixed(1);
+            $('dsaSolved').textContent = dsaSolved;
+            $('daSolved').textContent = daSolved;
+            $('githubCommits').textContent = ghCommits;
+            $('linkedinPosts').textContent = liPosts;
+            $('projectsDone').textContent = `${done}/${total}`;
+        }
+
+        // ---------- add log entry ----------
+        $('addLogEntry').onclick = function() {
+            const date = $('logDate').value;
+            const track = $('logTrack').value;
+            const topic = $('logTopic').value.trim() || 'Untitled';
+            const hours = parseFloat($('logHours').value) || 0;
+            const solved = parseInt($('logProblems').value) || 0;
+            const status = $('logStatus').value;
+            const notes = $('logNotes').value.trim();
+            if (!date) { alert('Please select a date'); return; }
+            const logs = getData(LOG_KEY);
+            logs.push({ date, track, topic, hours, solved, status, notes });
+            setData(LOG_KEY, logs);
+            renderAll();
+            $('logTopic').value = '';
+            $('logNotes').value = '';
+            $('logHours').value = '1.5';
+            $('logProblems').value = '2';
+        };
+
+        // ---------- add activity ----------
+        $('addActivity').onclick = function() {
+            const date = $('actDate').value;
+            const type = $('actType').value;
+            const count = parseInt($('actCount').value) || 1;
+            const link = $('actLink').value.trim();
+            if (!date) { alert('Select date'); return; }
+            const acts = getData(ACT_KEY);
+            acts.push({ date, type, count, link, note: '' });
+            setData(ACT_KEY, acts);
+            renderAll();
+            $('actLink').value = '';
+            $('actCount').value = '1';
+        };
+
+        // ---------- add project ----------
+        $('addProject').onclick = function() {
+            const name = $('projName').value.trim();
+            const status = $('projStatus').value;
+            const link = $('projLink').value.trim();
+            if (!name) { alert('Project name is required'); return; }
+            const projs = getData(PROJ_KEY);
+            projs.push({ name, status, link });
+            setData(PROJ_KEY, projs);
+            renderAll();
+            $('projName').value = '';
+            $('projLink').value = '';
+        };
+
+        // ---------- export CSV ----------
+        $('exportCSV').onclick = function() {
+            const logs = getData(LOG_KEY);
+            if (!logs.length) { alert('No data to export'); return; }
+            let csv = 'Date,Track,Topic,Hours,Solved,Status,Notes\n';
+            logs.forEach(l => {
+                csv += `${l.date},${l.track},"${l.topic}",${l.hours},${l.solved},${l.status},"${l.notes || ''}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `tracker_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        };
+
+        // ---------- reset data ----------
+        $('resetData').onclick = function() {
+            if (confirm('Delete ALL data? This cannot be undone.')) {
+                localStorage.removeItem(LOG_KEY);
+                localStorage.removeItem(ACT_KEY);
+                localStorage.removeItem(PROJ_KEY);
+                seedDefaults();
+                renderAll();
+            }
+        };
+
+        // ---------- theme toggle ----------
+        $('themeToggle').onclick = function() {
+            document.body.classList.toggle('dark');
+            this.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        };
+
+        // ---------- set default date ----------
+        function setDefaultDate() {
+            const today = new Date().toISOString().slice(0,10);
+            $('logDate').value = today;
+            $('actDate').value = today;
+        }
+
+        // ---------- initial render ----------
+        setDefaultDate();
+        renderAll();
+
+        // Update plan when date changes
+        $('logDate').addEventListener('change', renderTodayPlan);
+
+        window.addEventListener('beforeunload', function() {
+            // all data already in localStorage
+        });
+
+    })();
+</script>
+</body>
+</html>
