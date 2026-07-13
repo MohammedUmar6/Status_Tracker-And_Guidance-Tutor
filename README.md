@@ -1,6 +1,6 @@
  DSA & Data Analytics — Daily Status Tracker
 
-A single-file tracker for a 7-week DSA (Striver A2Z) + Data Analytics (SQL, Excel, Python/pandas, Power BI) study plan.
+A single-file tracker for a 7-week DSA (Code and Debug) + Data Analytics (SQL, Excel, Python/pandas, Power BI) study plan.
 
 - Shows each day's scheduled DSA and Data Analytics tasks
 - One-click logging of hours, status, and notes
