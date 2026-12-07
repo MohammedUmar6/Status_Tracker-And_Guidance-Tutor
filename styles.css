@@ -246,6 +246,26 @@ h1 { margin-bottom: 7px; font-family: Manrope, sans-serif; font-size: clamp(24px
 .auth-description { margin-bottom: 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .auth-form { display: grid; gap: 13px; }
 .auth-form .primary-button { width: 100%; margin-top: 3px; }
+.oauth-options { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.oauth-button {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #263248;
+  font-size: 12px;
+  font-weight: 600;
+}
+.oauth-button:hover { border-color: #b7c0d0; background: #fafbfe; }
+.oauth-button:disabled { cursor: wait; opacity: .65; }
+.provider-icon { width: 17px; height: 17px; flex: 0 0 17px; }
+.github-icon { color: #24292f; }
+.auth-divider { display: flex; align-items: center; gap: 10px; margin: 15px 0; color: #99a3b2; font-size: 10px; }
+.auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
 .auth-message { min-height: 18px; margin: 0 0 12px; color: #59667d; font-size: 11px; line-height: 1.6; }
 .auth-message.error { color: #bd4f5c; }
 .auth-switch { margin: 16px 0 0; color: var(--muted); text-align: center; font-size: 11px; }

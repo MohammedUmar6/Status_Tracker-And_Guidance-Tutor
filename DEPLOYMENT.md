@@ -10,6 +10,16 @@ StudyTrack is a static site hosted by GitHub Pages. Supabase provides email/pass
 4. Never put a `service_role` key in this website. The publishable/anon key is visible to visitors; the database's row-level security policies protect records.
 5. In Authentication → URL Configuration, set the Site URL and allowed redirect URL to the eventual GitHub Pages address: `https://GITHUB-USERNAME.github.io/REPOSITORY/`.
 
+## Enable Google and GitHub sign-in
+
+The sign-in screen offers email/password and Google/GitHub. A first successful OAuth sign-in creates the student's Supabase account automatically. OAuth confirms access to a provider account; it does not prove a user's real-world identity.
+
+1. In Supabase Authentication → URL Configuration, add the exact GitHub Pages URL (including the repository path and trailing slash) to the allowed redirect URLs.
+2. In Google Cloud Console, create an OAuth client ID for a web application. Add Supabase's callback URL, shown in Supabase Authentication → Providers → Google, as an authorized redirect URI. Add the GitHub Pages origin as an authorized JavaScript origin if Google requests one.
+3. In GitHub Settings → Developer settings → OAuth Apps, create an OAuth app. Set its callback URL to the Supabase callback URL shown under Authentication → Providers → GitHub.
+4. Enter each provider's client ID and client secret only in the matching Supabase provider settings, and enable the provider there. Do not put provider secrets in this repository or in `supabase-config.js`.
+5. Test each provider from the deployed site. The provider may show an account chooser or consent screen; the app returns to its dashboard after successful authentication.
+
 ## 2. Publish the files to GitHub
 
 1. Create a GitHub repository for the app. A public repository is needed for free GitHub Pages.
