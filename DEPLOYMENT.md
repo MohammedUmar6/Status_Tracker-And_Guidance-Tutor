@@ -27,6 +27,8 @@ StudyTrack is a static site hosted by GitHub Pages. Supabase provides email/pass
 4. The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. The Pages URL appears in the repository's Actions run.
 5. Use the exact Pages URL in Supabase's Site URL and allowed redirect URL settings, then test sign-up, email confirmation, sign-in, and record creation.
 
+If an Actions run fails at **Configure GitHub Pages**, check that the Pages source is set to **GitHub Actions** in repository settings, then rerun the workflow or push a new commit to `main`.
+
 The Supabase URL and publishable/anon key in `supabase-config.js` are public browser configuration, not passwords. Do not add private credentials or a service-role key to the repository.
 
 Reminders can notify users only while the site is open. If this app will be used by minors or as part of a school program, confirm the applicable school privacy and consent requirements before collecting student records.
