@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>StudyTrack — Student planner</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section id="auth-screen" class="auth-screen" aria-live="polite"></section>
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="StudyTrack home">
+          <span class="brand-mark">S</span>
+          <span>StudyTrack</span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-item active" data-page="dashboard"><span aria-hidden="true">⌂</span> Overview</button>
+          <button class="nav-item" data-page="assignments"><span aria-hidden="true">▤</span> Assignments</button>
+          <button class="nav-item" data-page="study"><span aria-hidden="true">◷</span> Study log</button>
+          <button class="nav-item" data-page="attendance"><span aria-hidden="true">✓</span> Attendance</button>
+          <button class="nav-item" data-page="grades"><span aria-hidden="true">▥</span> Grades</button>
+          <button class="nav-item" data-page="reminders"><span aria-hidden="true">♧</span> Reminders</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <strong>Your progress, your pace.</strong>
+          <p>Only you can see the information you save here.</p>
+        </div>
+        <div class="sidebar-footer">A little progress adds up.</div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">S</span> StudyTrack</div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <button class="notification-button" id="enable-notifications" type="button">Enable notifications</button>
+            <span class="account-email" id="account-email"></span>
+            <button class="sign-out-button" id="sign-out" type="button">Sign out</button>
+          </div>
+        </header>
+        <div class="page-wrap">
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          <section id="content" aria-live="polite"></section>
+          <footer class="privacy-note">Your records are saved to your account and are private to you.</footer>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
