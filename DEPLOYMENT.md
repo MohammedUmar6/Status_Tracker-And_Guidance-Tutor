@@ -2,6 +2,12 @@
 
 StudyTrack is a static site hosted by GitHub Pages. Supabase provides email/password accounts and the database. Each signed-in account can read, add, and delete only its own records.
 
+## For students using the live app
+
+Students do not need to host or install anything. Share the public app URL with them: [Open StudyTrack](https://mohammedumar6.github.io/Status_Tracker-And_Guidance-Tutor/). They create an account or sign in there; their records are stored in the shared Supabase project but private to their own account.
+
+The app owner sets up hosting, Supabase, and any Google/GitHub OAuth providers once. Students only need an enabled sign-in option. The rest of this guide is for the app owner or anyone deploying a separate copy of StudyTrack.
+
 ## 1. Create the Supabase backend
 
 1. Create a Supabase project at [supabase.com](https://supabase.com/).
